@@ -6,21 +6,23 @@ spring:
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl-auto: none        # структуру БД создаёт schema.sql
+      ddl-auto: validate
     open-in-view: false
   sql:
     init:
-      mode: always          # выполнять schema.sql при каждом старте (скрипт идемпотентный)
+      mode: always
 
 analyzer:
   kafka:
     bootstrap-servers: localhost:9092
-    hub-consumer: # события хабов: добавление/удаление устройств и сценариев
+    hubs-topic: telemetry.hubs.v1
+    snapshots-topic: telemetry.snapshots.v1
+    hub-consumer:
       group-id: analyzer-hub-events
       client-id: analyzer-hub-events-consumer
       auto-offset-reset: earliest
       poll-timeout-ms: 1000
-    snapshot-consumer: # снапшоты состояния устройств
+    snapshot-consumer:
       group-id: analyzer-snapshots
       client-id: analyzer-snapshots-consumer
       auto-offset-reset: earliest

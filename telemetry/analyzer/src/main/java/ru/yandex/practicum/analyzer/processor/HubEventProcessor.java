@@ -11,7 +11,6 @@ import org.apache.kafka.common.errors.WakeupException;
 import org.springframework.stereotype.Component;
 import ru.yandex.practicum.analyzer.config.AnalyzerKafkaProperties;
 import ru.yandex.practicum.analyzer.service.HubEventHandler;
-import ru.yandex.practicum.kafka.common.config.KafkaTopics;
 import ru.yandex.practicum.kafka.telemetry.event.HubEventAvro;
 
 import java.time.Duration;
@@ -38,8 +37,8 @@ public class HubEventProcessor implements Runnable {
         Duration pollTimeout = Duration.ofMillis(properties.getHubConsumer().getPollTimeoutMs());
 
         try {
-            consumer.subscribe(List.of(KafkaTopics.HUBS_TOPIC));
-            log.info("HubEventProcessor подписан на топик {}", KafkaTopics.HUBS_TOPIC);
+            consumer.subscribe(List.of(properties.getHubsTopic()));
+            log.info("HubEventProcessor подписан на топик {}", properties.getHubsTopic());
 
             while (true) {
                 ConsumerRecords<String, HubEventAvro> records = consumer.poll(pollTimeout);

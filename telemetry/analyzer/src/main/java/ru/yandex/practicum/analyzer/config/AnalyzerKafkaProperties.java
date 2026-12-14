@@ -13,6 +13,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class AnalyzerKafkaProperties {
 
     private String bootstrapServers = "localhost:9092";
+    private String hubsTopic = "telemetry.hubs.v1";
+    private String snapshotsTopic = "telemetry.snapshots.v1";
     private ConsumerProperties hubConsumer = new ConsumerProperties();
     private ConsumerProperties snapshotConsumer = new ConsumerProperties();
 

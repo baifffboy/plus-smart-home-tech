@@ -13,7 +13,6 @@ import org.apache.kafka.common.errors.WakeupException;
 import org.springframework.stereotype.Component;
 import ru.yandex.practicum.analyzer.config.AnalyzerKafkaProperties;
 import ru.yandex.practicum.analyzer.service.SnapshotHandler;
-import ru.yandex.practicum.kafka.common.config.KafkaTopics;
 import ru.yandex.practicum.kafka.telemetry.event.SensorsSnapshotAvro;
 
 import java.time.Duration;
@@ -40,8 +39,8 @@ public class SnapshotProcessor {
         Duration pollTimeout = Duration.ofMillis(properties.getSnapshotConsumer().getPollTimeoutMs());
 
         try {
-            consumer.subscribe(List.of(KafkaTopics.SNAPSHOTS_TOPIC));
-            log.info("SnapshotProcessor подписан на топик {}", KafkaTopics.SNAPSHOTS_TOPIC);
+            consumer.subscribe(List.of(properties.getSnapshotsTopic()));
+            log.info("SnapshotProcessor подписан на топик {}", properties.getSnapshotsTopic());
 
             while (true) {
                 ConsumerRecords<String, SensorsSnapshotAvro> records = consumer.poll(pollTimeout);
