@@ -15,7 +15,7 @@ public class SensorEventMapper {
             case LIGHT_SENSOR -> toLightAvro(event.getLightSensor());
             case MOTION_SENSOR -> toMotionAvro(event.getMotionSensor());
             case SWITCH_SENSOR -> toSwitchAvro(event.getSwitchSensor());
-            case TEMPERATURE_SENSOR -> toTemperatureAvro(event.getTemperatureSensor());
+            case TEMPERATURE_SENSOR -> toTemperatureAvro(event);
             case PAYLOAD_NOT_SET -> throw new IllegalArgumentException(
                     "Не задан payload для sensor-события: " + event.getId());
         };
@@ -61,8 +61,12 @@ public class SensorEventMapper {
                 .build();
     }
 
-    private TemperatureSensorAvro toTemperatureAvro(TemperatureSensorProto e) {
+    private TemperatureSensorAvro toTemperatureAvro(SensorEventProto event) {
+        TemperatureSensorProto e = event.getTemperatureSensor();
         return TemperatureSensorAvro.newBuilder()
+                .setId(event.getId())
+                .setHubId(event.getHubId())
+                .setTimestamp(toInstant(event.getTimestamp()))
                 .setTemperatureC(e.getTemperatureC())
                 .setTemperatureF(e.getTemperatureF())
                 .build();
