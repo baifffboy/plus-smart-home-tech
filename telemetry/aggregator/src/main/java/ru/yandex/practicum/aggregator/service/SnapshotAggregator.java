@@ -8,6 +8,7 @@ import ru.yandex.practicum.kafka.telemetry.event.SensorsSnapshotAvro;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 @Slf4j
@@ -34,15 +35,16 @@ public class SnapshotAggregator {
         SensorStateAvro oldState = snapshot.getSensorsState().get(event.getId());
 
         if (oldState != null) {
-            // 2a. Событие старее или равно — игнорируем
-            if (!oldState.getTimestamp().isBefore(event.getTimestamp())) {
+            // 2a. Событие строго старее уже сохранённого — игнорируем.
+            // Событие с таким же timestamp пропускать нельзя: у него могут быть новые данные.
+            if (oldState.getTimestamp().isAfter(event.getTimestamp())) {
                 log.debug("Пропускаем устаревшее событие: sensorId={}, eventTs={}, oldTs={}",
                         event.getId(), event.getTimestamp(), oldState.getTimestamp());
                 return Optional.empty();
             }
 
-            // 2b. Данные не изменились — дедупликация
-            if (oldState.getData().equals(event.getPayload())) {
+            // 2b. Данные не изменились — снапшот не обновляем и не отправляем
+            if (Objects.equals(oldState.getData(), event.getPayload())) {
                 log.debug("Данные не изменились для sensorId={}, пропускаем", event.getId());
                 return Optional.empty();
             }

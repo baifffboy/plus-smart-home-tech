@@ -9,7 +9,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import ru.yandex.practicum.kafka.common.serialization.GeneralAvroSerializer;
 
-
 import java.util.Properties;
 
 @Configuration
